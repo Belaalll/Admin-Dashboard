@@ -1,0 +1,8 @@
+mixin table(headers)
+  table.table
+    thead
+      tr
+        each header in headers
+          th= header
+    tbody
+      block

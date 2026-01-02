@@ -1,0 +1,71 @@
+extends ../layouts/main
+include ../components/card
+include ../components/table
+
+block content
+  h1.page-title Dashboard
+
+  section.dashboard-cards
+    +card('Users')
+      p.card-value#statTotalUsers 0
+      span.card-sub Total users
+    +card('Active')
+      p.card-value#statActiveUsers 0
+      span.card-sub Active users
+    +card('Inactive')
+      p.card-value#statInactiveUsers 0
+      span.card-sub Inactive users
+    +card('Admins')
+      p.card-value#statAdminUsers 0
+      span.card-sub Admin users
+
+  section.system-status-overview
+    h2.section-title System Health
+    ul.status-list
+      li
+        span Server uptime
+        span 99.9%
+      li
+        span API latency
+        span 120ms
+      li
+        span Errors today
+        span 3
+
+  section.user-controls
+    input#userSearch(type="text" placeholder="Search by name or email" autocomplete="off")
+    select#statusFilter
+      option(value="all") All Statuses
+      option(value="active") Active
+      option(value="inactive") Inactive
+
+  section.dashboard-row
+    .dashboard-full-width
+      h2.section-title Recent Users
+      +table(['Name', 'Email', 'Status', 'Action'])
+        tbody#userTableBody
+
+  .modal#viewUserModal(aria-hidden="true")
+    .modal-backdrop(data-close="true")
+    .modal-dialog(role="dialog" aria-modal="true" aria-labelledby="viewUserTitle")
+      .modal-header
+        h2#viewUserTitle User Details
+        button#closeViewUserBtn.modal-close(type="button" aria-label="Close") ×
+      .modal-body.user-details
+        .detail-item
+          strong Name
+          span#viewUserName
+        .detail-item
+          strong Role
+          span#viewUserRole
+        .detail-item
+          strong ID
+          span#viewUserId
+        .detail-item
+          strong Email
+          span#viewUserEmail
+        .detail-item
+          strong Created
+          span#viewUserCreatedAt
+      .modal-footer
+        button.btn-close-danger(type="button" data-close="true") Close

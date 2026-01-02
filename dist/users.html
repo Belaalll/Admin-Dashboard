@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  </head>
+  <body class="light">
+    <div class="app">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <button class="toggle-btn" id="sidebarToggle" type="button"><i class="fa-solid fa-bars"></i></button>
+        </div>
+        <div class="sidebar-user">
+          <div class="avatar">B</div>
+          <div class="user-text"><span class="user-name">Belal</span><span class="user-role">Admin</span></div>
+        </div>
+        <nav class="sidebar-nav">
+          <ul>
+            <li><a href="index.html"><i class="fa-solid fa-house"></i><span class="menu-text">Dashboard</span></a></li>
+            <li><a href="users.html"><i class="fa-solid fa-users"></i> <span class="menu-text">Users</span></a></li>
+            <li><a href="analytics.html"><i class="fa-solid fa-chart-column"></i><span class="menu-text">Analytics</span></a></li>
+            <li><a href="settings.html"><i class="fa-solid fa-gear"></i><span class="menu-text">Settings</span></a></li>
+          </ul>
+        </nav>
+      </aside>
+      <div class="app-wrapper">
+        <header class="navbar">
+          <h1 class="navbar-title">Admin Dashboard</h1>
+        </header>
+        <main class="main-content">
+          <h1 class="page-title">Users</h1>
+          <section class="users-panel">
+            <div class="users-controls">
+              <div class="users-search">
+                <label for="usersSearch">Search</label>
+                <input id="usersSearch" type="text" placeholder="Search by name, email, role..." autocomplete="off">
+              </div>
+              <div class="users-actions-bar">
+                <button id="openAddUserBtn" type="button">+ Add User</button>
+              </div>
+            </div>
+            <p class="users-message" id="usersMessage"></p>
+            <div class="users-table-wrap">
+              <table class="users-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="usersTbody"></tbody>
+              </table>
+            </div>
+          </section>
+          <div class="modal" id="addUserModal" aria-hidden="true">
+            <div class="modal-backdrop" data-close="true"></div>
+            <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="addUserTitle">
+              <div class="modal-header">
+                <h2 id="addUserTitle">Add User</h2>
+                <button class="modal-close" id="closeAddUserBtn" type="button" aria-label="Close">×</button>
+              </div>
+              <form class="modal-body" id="addUserForm" novalidate>
+                <div class="field">
+                  <label for="userName">Username</label>
+                  <input id="userName" type="text" placeholder="e.g. Sara" required>
+                </div>
+                <div class="field">
+                  <label for="userEmail">Email</label>
+                  <input id="userEmail" type="email" placeholder="e.g. sara@email.com" required>
+                </div>
+                <div class="field">
+                  <label for="userRole">Role</label>
+                  <select id="userRole" required>
+                    <option value="User">User</option>
+                    <option value="Admin">Admin</option>
+                  </select>
+                </div>
+                <p class="users-message" id="addUserModalMessage"></p>
+                <div class="modal-footer">
+                  <button class="btn-secondary" type="button" data-close="true">Cancel</button>
+                  <button class="btn-primary" type="submit">Add</button>
+                </div>
+              </form>
+            </div>
+          </div>
+          <div class="modal" id="viewUserModal" aria-hidden="true">
+            <div class="modal-backdrop" data-close="true"></div>
+            <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="viewUserTitle">
+              <div class="modal-header">
+                <h2 id="viewUserTitle">User Details</h2>
+                <button class="modal-close" id="closeViewUserBtn" type="button" aria-label="Close">×</button>
+              </div>
+              <div class="modal-body">
+                <p><strong>Name:</strong><span id="viewUserName"></span></p>
+                <p><strong>Role:</strong><span id="viewUserRole"></span></p>
+                <p><strong>ID:</strong><span id="viewUserId"></span></p>
+                <p><strong>Email:</strong><span id="viewUserEmail"></span></p>
+                <p><strong>Created:</strong><span id="viewUserCreatedAt"></span></p>
+              </div>
+              <div class="modal-footer">
+                <button class="btn-close-danger" type="button" data-close="true">Close</button>
+              </div>
+            </div>
+          </div>
+        </main>
+        <footer class="footer">
+          <p>© 2025 Made By Belal. All rights reserved.</p>
+        </footer>
+      </div>
+    </div>
+    <script src="js/ts/main.js"></script>
+  </body>
+</html>

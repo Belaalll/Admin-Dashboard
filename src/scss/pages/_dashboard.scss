@@ -1,0 +1,297 @@
+.dashboard-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.system-status-overview {
+  margin-bottom: 2rem;
+
+  .status-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 1.25rem;
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      color: #4b5563;
+      font-size: 0.95rem;
+
+      span:last-child {
+        font-weight: 700;
+        color: #111827;
+      }
+    }
+  }
+}
+
+.user-controls {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  align-items: center;
+  flex-wrap: wrap;
+
+  #userSearch {
+    flex: 1;
+    min-width: 240px;
+    padding: 0.75rem 1rem;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 0.95rem;
+
+    &:focus {
+      outline: none;
+      border-color: #3b82f6;
+    }
+  }
+
+  #statusFilter {
+    width: 180px;
+    padding: 0.75rem;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background-color: #ffffff;
+    cursor: pointer;
+
+    &:focus {
+      outline: none;
+      border-color: #3b82f6;
+    }
+  }
+}
+
+.dashboard-row {
+  width: 100%;
+
+  .section-title {
+    margin-bottom: 1rem;
+    font-size: 1.25rem;
+  }
+}
+
+.dashboard-row table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+}
+
+.dashboard-row thead th {
+  text-align: left;
+  font-weight: 700;
+  color: #6b7280;
+  background: #f3f4f6;
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.dashboard-row tbody td {
+  padding: 0.95rem 1rem;
+  border-bottom: 1px solid #e5e7eb;
+  vertical-align: middle;
+  color: #111827;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dashboard-row tbody tr:hover td {
+  background: #f9fafb;
+}
+
+.dashboard-row thead th:nth-child(3),
+.dashboard-row tbody td:nth-child(3) {
+  width: 140px;
+}
+
+.dashboard-row thead th:nth-child(4),
+.dashboard-row tbody td:nth-child(4) {
+  width: 140px;
+}
+
+.status-badge {
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 84px;
+
+  &.active {
+    background-color: #dcfce7;
+    color: #166534;
+  }
+
+  &.inactive {
+    background-color: #fee2e2;
+    color: #991b1b;
+  }
+}
+
+.btn-view {
+  padding: 0.45rem 0.9rem;
+  border: none;
+  border-radius: 8px;
+  background: #3b82f6;
+  color: #ffffff;
+  cursor: pointer;
+  font-weight: 700;
+  line-height: 1;
+
+  &:hover {
+    background: #2563eb;
+  }
+
+  &:focus,
+  &:focus-visible {
+    outline: none;
+    box-shadow: none;
+  }
+}
+
+#viewUserModal .modal-body p {
+  margin: 0;
+  padding: 0.85rem 0;
+  display: grid;
+  gap: 0.35rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+#viewUserModal .modal-body p:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+#viewUserModal .modal-body p strong {
+  display: block;
+  font-size: 0.85rem;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  color: rgba(17, 24, 39, 0.7);
+}
+
+#viewUserModal .modal-body p span {
+  display: block;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #111827;
+  word-break: break-word;
+}
+
+.dashboard-charts {
+  margin-top: 3rem;
+
+  .chart-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+  }
+
+  .chart-container {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    border: 1px solid #e5e7eb;
+  }
+}
+/* ===============================
+   DASHBOARD – DARK MODE FIXES
+================================ */
+body.theme-dark {
+
+  .system-status-overview .status-list li {
+    background: #0f172a;
+    border-color: rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.75);
+
+    span:last-child {
+      color: #f8fafc;
+    }
+  }
+
+  .user-controls {
+
+    #userSearch,
+    #statusFilter {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: rgba(255, 255, 255, 0.12);
+      color: #e5e7eb;
+    }
+
+    #userSearch::placeholder {
+      color: rgba(255, 255, 255, 0.45);
+    }
+  }
+
+  .dashboard-row table {
+    background: transparent;
+  }
+
+  .dashboard-row thead th {
+    background: rgba(255, 255, 255, 0.05);
+    color: rgba(255, 255, 255, 0.7);
+    border-bottom-color: rgba(255, 255, 255, 0.1);
+  }
+
+  .dashboard-row tbody td {
+    color: rgba(255, 255, 255, 0.9);
+    border-bottom-color: rgba(255, 255, 255, 0.08);
+  }
+
+  .dashboard-row tbody tr:hover td {
+    background: rgba(255, 255, 255, 0.04);
+  }
+
+  .status-badge.active {
+    background: rgba(34, 197, 94, 0.15);
+    color: #86efac;
+  }
+
+  .status-badge.inactive {
+    background: rgba(239, 68, 68, 0.15);
+    color: #fca5a5;
+  }
+
+  .btn-view {
+    background: #3b82f6;
+    color: #ffffff;
+
+    &:hover {
+      background: #2563eb;
+    }
+  }
+
+  #viewUserModal .modal-dialog {
+    background: #0f172a;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  #viewUserModal .modal-header {
+    border-bottom-color: rgba(255, 255, 255, 0.08);
+  }
+
+  #viewUserModal .modal-body p {
+    border-bottom-color: rgba(255, 255, 255, 0.08);
+  }
+
+  #viewUserModal .modal-body p strong {
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  #viewUserModal .modal-body p span {
+    color: #f8fafc;
+  }
+}

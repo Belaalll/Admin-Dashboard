@@ -1,0 +1,54 @@
+extends ../layouts/main
+include ../components/card
+
+block content
+  h1.page-title Settings
+
+  section.settings-group
+    h2.section-title Appearance
+
+    +card('Theme')
+      .setting-row
+        .setting-text
+          p#themeModeText.setting-title Light Mode
+          p.setting-desc Switch the dashboard theme.
+        label.switch
+          input#themeToggle(type="checkbox")
+          span.slider
+
+    +card('Sidebar')
+      .setting-row
+        .setting-text
+          p.setting-title Collapse Sidebar by default
+          p.setting-desc Keep the sidebar minimized when you open the dashboard.
+        label.switch
+          input#sidebarCollapse(type="checkbox")
+          span.slider
+
+  section.settings-group
+    h2.section-title Account
+
+    +card('Profile')
+      .setting-row
+        .setting-text
+          p.setting-title Profile settings
+          p.setting-desc Update your profile preferences.
+        button.btn-primary(type="button" id="editProfileBtn") Edit Profile
+
+  .modal#profileModal(aria-hidden="true")
+    .modal-backdrop(data-close="true")
+    .modal-dialog(role="dialog" aria-modal="true" aria-labelledby="profileTitle")
+      .modal-header
+        h2#profileTitle Edit Profile
+        button#closeProfileModal.modal-close(type="button" aria-label="Close") ×
+      form#profileForm.modal-body(novalidate)
+        .field
+          label(for="profileName") Name
+          input#profileName(type="text" placeholder="Your name")
+        .field
+          label(for="profileAvatar") Profile Picture
+          input#profileAvatar(type="file" accept="image/*")
+        p#profileMsg.users-message
+        .modal-footer
+          button.btn-secondary(type="button" data-close="true") Cancel
+          button.btn-primary(type="submit") Save

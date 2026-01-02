@@ -1,0 +1,10 @@
+@use '../abstracts/variables' as *;
+
+button {
+  padding: 0.5rem 1rem;
+  background: $color-primary;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}

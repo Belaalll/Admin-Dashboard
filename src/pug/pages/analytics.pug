@@ -1,0 +1,45 @@
+extends ../layouts/main
+include ../components/card
+
+block content
+  h1.page-title Analytics
+
+  section.analytics-controls
+    .controls-left
+      label(for="analyticsRange") Range
+      select#analyticsRange
+        option(value="7") Last 7 days
+        option(value="30" selected) Last 30 days
+        option(value="90") Last 90 days
+
+    .controls-right
+      button#analyticsRefresh.btn-secondary(type="button") Refresh
+
+  section.analytics-kpis
+    +card('Traffic')
+      p.card-value#kpiTraffic 0
+      span.card-sub
+
+    +card('Conversion Rate')
+      p.card-value#kpiConversion 0%
+      span.card-sub 
+
+    +card('Bounce Rate')
+      p.card-value#kpiBounce 0%
+      span.card-sub 
+
+  section.analytics-charts
+    h2.section-title Performance
+
+    .chart-grid
+      .chart-container
+        .chart-head
+          h3 Traffic Growth
+          span.chart-meta#trafficMeta
+        canvas#trafficChart
+
+      .chart-container
+        .chart-head
+          h3 User Engagement
+          span.chart-meta#engagementMeta
+        canvas#engagementChart

@@ -1,0 +1,10 @@
+@use '../abstracts/variables' as *;
+
+.navbar {
+  display: flex;
+  align-items: center;
+  gap: $space-md;
+  padding: $space-md;
+  background: white;
+  border-bottom: 1px solid #ddd;
+}

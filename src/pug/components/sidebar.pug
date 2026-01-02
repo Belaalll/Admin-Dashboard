@@ -1,0 +1,26 @@
+aside.sidebar#sidebar
+  .sidebar-header
+    button#sidebarToggle.toggle-btn(type="button")
+      i.fa-solid.fa-bars
+
+  .sidebar-user
+    .avatar B
+    .user-text
+      span.user-name Belal
+      span.user-role Admin
+
+  nav.sidebar-nav
+    ul
+      li: a(href="index.html")
+        i.fa-solid.fa-house
+        span.menu-text Dashboard
+      li: a(href="users.html")
+        i.fa-solid.fa-users
+        | 
+        span.menu-text Users
+      li: a(href="analytics.html")
+        i.fa-solid.fa-chart-column
+        span.menu-text Analytics
+      li: a(href="settings.html")
+        i.fa-solid.fa-gear
+        span.menu-text Settings

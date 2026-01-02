@@ -1,0 +1,80 @@
+extends ../layouts/main
+
+block content
+  h1.page-title Users
+
+  section.users-panel
+    .users-controls
+      .users-search
+        label(for="usersSearch") Search
+        input#usersSearch(type="text" placeholder="Search by name, email, role..." autocomplete="off")
+
+      .users-actions-bar
+        button#openAddUserBtn(type="button") + Add User
+
+    p#usersMessage.users-message
+
+    .users-table-wrap
+      table.users-table
+        thead
+          tr
+            th ID
+            th Name
+            th Email
+            th Role
+            th Status
+            th Actions
+        tbody#usersTbody
+
+  .modal#addUserModal(aria-hidden="true")
+    .modal-backdrop(data-close="true")
+    .modal-dialog(role="dialog" aria-modal="true" aria-labelledby="addUserTitle")
+      .modal-header
+        h2#addUserTitle Add User
+        button#closeAddUserBtn.modal-close(type="button" aria-label="Close") ×
+
+      form#addUserForm.modal-body(novalidate)
+        .field
+          label(for="userName") Username
+          input#userName(type="text" placeholder="e.g. Sara" required)
+
+        .field
+          label(for="userEmail") Email
+          input#userEmail(type="email" placeholder="e.g. sara@email.com" required)
+
+        .field
+          label(for="userRole") Role
+          select#userRole(required)
+            option(value="User") User
+            option(value="Admin") Admin
+
+        p#addUserModalMessage.users-message
+
+        .modal-footer
+          button(type="button" class="btn-secondary" data-close="true") Cancel
+          button(type="submit" class="btn-primary") Add
+
+  .modal#viewUserModal(aria-hidden="true")
+    .modal-backdrop(data-close="true")
+    .modal-dialog(role="dialog" aria-modal="true" aria-labelledby="viewUserTitle")
+      .modal-header
+        h2#viewUserTitle User Details
+        button#closeViewUserBtn.modal-close(type="button" aria-label="Close") ×
+      .modal-body
+        p
+          strong Name:
+          span#viewUserName
+        p
+          strong Role:
+          span#viewUserRole
+        p
+          strong ID:
+          span#viewUserId
+        p
+          strong Email:
+          span#viewUserEmail
+        p
+          strong Created:
+          span#viewUserCreatedAt
+      .modal-footer
+        button.btn-close-danger(type="button" data-close="true") Close

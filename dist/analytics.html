@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  </head>
+  <body class="light">
+    <div class="app">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <button class="toggle-btn" id="sidebarToggle" type="button"><i class="fa-solid fa-bars"></i></button>
+        </div>
+        <div class="sidebar-user">
+          <div class="avatar">B</div>
+          <div class="user-text"><span class="user-name">Belal</span><span class="user-role">Admin</span></div>
+        </div>
+        <nav class="sidebar-nav">
+          <ul>
+            <li><a href="index.html"><i class="fa-solid fa-house"></i><span class="menu-text">Dashboard</span></a></li>
+            <li><a href="users.html"><i class="fa-solid fa-users"></i> <span class="menu-text">Users</span></a></li>
+            <li><a href="analytics.html"><i class="fa-solid fa-chart-column"></i><span class="menu-text">Analytics</span></a></li>
+            <li><a href="settings.html"><i class="fa-solid fa-gear"></i><span class="menu-text">Settings</span></a></li>
+          </ul>
+        </nav>
+      </aside>
+      <div class="app-wrapper">
+        <header class="navbar">
+          <h1 class="navbar-title">Admin Dashboard</h1>
+        </header>
+        <main class="main-content">
+          <h1 class="page-title">Analytics</h1>
+          <section class="analytics-controls">
+            <div class="controls-left">
+              <label for="analyticsRange">Range</label>
+              <select id="analyticsRange">
+                <option value="7">Last 7 days</option>
+                <option value="30" selected>Last 30 days</option>
+                <option value="90">Last 90 days</option>
+              </select>
+            </div>
+            <div class="controls-right">
+              <button class="btn-secondary" id="analyticsRefresh" type="button">Refresh</button>
+            </div>
+          </section>
+          <section class="analytics-kpis">
+            <div class="card">
+              <div class="card-header">
+                <h3>Traffic</h3>
+              </div>
+              <div class="card-body">
+                <p class="card-value" id="kpiTraffic">0</p><span class="card-sub"></span>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <h3>Conversion Rate</h3>
+              </div>
+              <div class="card-body">
+                <p class="card-value" id="kpiConversion">0%</p><span class="card-sub"> </span>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <h3>Bounce Rate</h3>
+              </div>
+              <div class="card-body">
+                <p class="card-value" id="kpiBounce">0%</p><span class="card-sub"> </span>
+              </div>
+            </div>
+          </section>
+          <section class="analytics-charts">
+            <h2 class="section-title">Performance</h2>
+            <div class="chart-grid">
+              <div class="chart-container">
+                <div class="chart-head">
+                  <h3>Traffic Growth</h3><span class="chart-meta" id="trafficMeta"></span>
+                </div>
+                <canvas id="trafficChart"></canvas>
+              </div>
+              <div class="chart-container">
+                <div class="chart-head">
+                  <h3>User Engagement</h3><span class="chart-meta" id="engagementMeta"></span>
+                </div>
+                <canvas id="engagementChart"></canvas>
+              </div>
+            </div>
+          </section>
+        </main>
+        <footer class="footer">
+          <p>© 2025 Made By Belal. All rights reserved.</p>
+        </footer>
+      </div>
+    </div>
+    <script src="js/ts/main.js"></script>
+  </body>
+</html>
